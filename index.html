@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>🎯 Welcome to Self-Service Training</h2>
+<p style="margin: 10px 0 20px 0;">Empowering 15+ Product Managers to independently manage data entries and generate reports</p>
+
+<div class="grid-3">
+    <div class="stat-card">
+        <div class="stat-number">{{ stats.total_guides }}</div>
+        <div class="stat-label">Training Guides</div>
+        <span style="font-size: 0.8em; color: #2ecc71;">25+ Available</span>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ stats.total_views }}</div>
+        <div class="stat-label">Total Views</div>
+        <span style="font-size: 0.8em; color: #667eea;">Lifetime</span>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ stats.first_call_resolution }}%</div>
+        <div class="stat-label">First-Call Resolution</div>
+        <span style="font-size: 0.8em; color: #2ecc71;">+{{ stats.improvement_percentage }}% improvement</span>
+    </div>
+</div>
+
+<div class="card">
+    <h3>📈 Key Achievements</h3>
+    <ul style="margin: 15px 0 0 20px; line-height: 2;">
+        <li>✅ <strong>15+</strong> Product Managers enabled within <strong>3 weeks</strong></li>
+        <li>✅ <strong>25+</strong> Step-by-step enablement guides created</li>
+        <li>✅ <strong>35%</strong> Support ticket reduction achieved</li>
+        <li>✅ First-call resolution improved from <strong>60% to 95%</strong></li>
+        <li>✅ Comprehensive Confluence-based knowledge base</li>
+    </ul>
+</div>
+
+<div class="card">
+    <h3>🔥 Popular Guides</h3>
+    {% for guide in popular %}
+    <div class="guide-item" onclick="window.location='/guide/{{ guide.id }}'">
+        <h3>{{ guide.title }}</h3>
+        <div>
+            <span class="badge">{{ guide.category }}</span>
+            <span class="badge badge-{{ guide.difficulty|lower }}">{{ guide.difficulty }}</span>
+            <span style="color: #666; font-size: 0.9em;">⏱️ {{ guide.time_to_complete }}</span>
+            <span style="color: #666; font-size: 0.9em; margin-left: 10px;">👁️ {{ guide.views }} views</span>
+        </div>
+        <div style="margin-top: 5px; font-size: 0.9em; color: #666;">
+            <span>🏷️ {% for tag in guide.tags[:2] %}<span class="badge" style="margin-right: 5px;">#{{ tag }}</span>{% endfor %}</span>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="card">
+    <h3>🚀 Quick Start</h3>
+    <div style="display: flex; gap: 15px; flex-wrap: wrap; margin-top: 15px;">
+        <a href="/guides" class="btn">Browse All Guides</a>
+        <a href="/training" class="btn btn-secondary">Training Modules</a>
+        <a href="/analytics" class="btn btn-secondary">View Analytics</a>
+    </div>
+</div>
+{% endblock %}

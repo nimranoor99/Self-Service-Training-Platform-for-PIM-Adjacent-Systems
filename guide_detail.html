@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="margin-bottom: 20px;">
+    <a href="/guides" class="btn btn-secondary">← Back to Guides</a>
+</div>
+
+<div class="card">
+    <h2>{{ guide.title }}</h2>
+    <div style="margin: 10px 0;">
+        <span class="badge">{{ guide.category }}</span>
+        <span class="badge badge-{{ guide.difficulty|lower }}">{{ guide.difficulty }}</span>
+        <span style="color: #666; font-size: 0.9em;">⏱️ {{ guide.time_to_complete }}</span>
+        <span style="color: #666; font-size: 0.9em; margin-left: 10px;">👁️ {{ guide.views }} views</span>
+        <span style="color: #2ecc71; font-size: 0.9em; margin-left: 10px;">✅ {{ guide.support_tickets_reduced }} tickets reduced</span>
+    </div>
+    <div style="margin: 10px 0;">
+        <span style="font-size: 0.9em; color: #666;">Created: {{ guide.created_date }}</span>
+        {% for tag in guide.tags %}
+        <span class="badge" style="margin-left: 5px;">#{{ tag }}</span>
+        {% endfor %}
+    </div>
+    
+    <hr style="margin: 20px 0;">
+    
+    <h3>📝 Step-by-Step Guide</h3>
+    <ol style="margin: 15px 0 0 20px; line-height: 2.2; font-size: 1.1em;">
+        {% for step in guide.steps %}
+        <li>{{ step }}</li>
+        {% endfor %}
+    </ol>
+    
+    <hr style="margin: 20px 0;">
+    
+    <div style="background: #f8f9fa; padding: 20px; border-radius: 8px;">
+        <h4>💡 Pro Tip</h4>
+        <p>This guide has helped reduce support tickets by <strong>{{ guide.support_tickets_reduced }}%</strong> for this topic.</p>
+    </div>
+</div>
+{% endblock %}

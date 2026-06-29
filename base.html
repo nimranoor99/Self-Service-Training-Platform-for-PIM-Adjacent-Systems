@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PIM Training Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f7fa;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 40px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .header h1 {
+            font-size: 1.8em;
+        }
+        .header p {
+            opacity: 0.9;
+            font-size: 1.1em;
+        }
+        .nav {
+            background: white;
+            padding: 12px 40px;
+            border-bottom: 2px solid #e1e4e8;
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+        .nav a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+        .nav a:hover {
+            background: #f0f0f0;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 40px;
+        }
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .btn:hover {
+            background: #5a67d8;
+        }
+        .btn-secondary {
+            background: #e1e4e8;
+            color: #333;
+        }
+        .btn-secondary:hover {
+            background: #d1d4d8;
+        }
+        .badge {
+            display: inline-block;
+            padding: 3px 12px;
+            background: #e1e4e8;
+            border-radius: 20px;
+            font-size: 0.8em;
+        }
+        .badge-beginner {
+            background: #dcffe4;
+            color: #22863a;
+        }
+        .badge-intermediate {
+            background: #ffd93d;
+            color: #8a6d00;
+        }
+        .badge-advanced {
+            background: #ffe5e5;
+            color: #cf222e;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .stat-card {
+            text-align: center;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #667eea;
+        }
+        .stat-label {
+            color: #666;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+        .search-box {
+            padding: 12px 20px;
+            border: 2px solid #e1e4e8;
+            border-radius: 8px;
+            width: 100%;
+            max-width: 400px;
+            font-size: 1em;
+        }
+        .search-box:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        .guide-item {
+            padding: 15px;
+            border-bottom: 1px solid #f0f0f0;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .guide-item:hover {
+            background: #f8f9fa;
+        }
+        .guide-item h3 {
+            margin-bottom: 5px;
+        }
+        .footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 40px;
+            border-top: 1px solid #e1e4e8;
+            color: #666;
+        }
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e1e4e8;
+            border-radius: 4px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: #2ecc71;
+            transition: width 0.5s;
+        }
+        @media (max-width: 768px) {
+            .header, .container {
+                padding: 15px;
+            }
+            .nav {
+                padding: 10px 15px;
+                gap: 15px;
+            }
+            .grid-3 {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>📚 PIM Training Platform</h1>
+        <p>Self-Service Training for PIM-Adjacent Systems</p>
+    </div>
+    
+    <div class="nav">
+        <a href="/">Home</a>
+        <a href="/guides">All Guides</a>
+        <a href="/training">Training Modules</a>
+        <a href="/analytics">Analytics</a>
+    </div>
+    
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+    
+    <div class="footer">
+        <p>Built with ❤️ | 25+ Step-by-Step Guides | 35% Support Ticket Reduction</p>
+    </div>
+</body>
+</html>

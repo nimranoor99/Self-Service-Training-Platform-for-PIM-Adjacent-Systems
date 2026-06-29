@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>📊 Platform Analytics</h2>
+<p style="margin: 10px 0 20px 0;">Track training effectiveness and support ticket reduction</p>
+
+<div class="grid-3">
+    <div class="stat-card">
+        <div class="stat-number">{{ stats.total_guides }}</div>
+        <div class="stat-label">Total Training Guides</div>
+        <span style="font-size: 0.8em; color: #2ecc71;">25+ Available</span>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ stats.total_views }}</div>
+        <div class="stat-label">Total Views</div>
+        <span style="font-size: 0.8em; color: #667eea;">Lifetime Views</span>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ stats.total_tickets_reduced }}</div>
+        <div class="stat-label">Tickets Reduced</div>
+        <span style="font-size: 0.8em; color: #2ecc71;">35% Total Reduction</span>
+    </div>
+</div>
+
+<div class="card">
+    <h3>📈 First-Call Resolution Improvement</h3>
+    <div style="display: flex; align-items: center; gap: 30px; flex-wrap: wrap; margin: 20px 0;">
+        <div style="flex: 1; min-width: 200px;">
+            <div style="display: flex; justify-content: space-between; margin: 10px 0;">
+                <span>Before Training</span>
+                <span><strong>60%</strong></span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 60%; background: #f39c12;"></div>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin: 10px 0;">
+                <span>After Training</span>
+                <span><strong>{{ stats.first_call_resolution }}%</strong></span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: {{ stats.first_call_resolution }}%;"></div>
+            </div>
+            <div style="text-align: center; margin-top: 15px;">
+                <span style="font-size: 1.2em; color: #2ecc71;">+{{ stats.improvement_percentage }}% Improvement</span>
+            </div>
+        </div>
+        <div style="flex: 1; min-width: 200px; background: #f8f9fa; padding: 20px; border-radius: 8px;">
+            <h4>💡 Key Achievements</h4>
+            <ul style="margin-top: 10px; line-height: 2;">
+                <li>✅ 15+ Product Managers enabled</li>
+                <li>✅ 3 weeks to full adoption</li>
+                <li>✅ 35% support ticket reduction</li>
+                <li>✅ 95% first-call resolution</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <h3>🏆 Top Performing Guides</h3>
+    <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse; margin-top: 15px;">
+            <thead>
+                <tr style="background: #f8f9fa;">
+                    <th style="padding: 12px; text-align: left; border-bottom: 2px solid #e1e4e8;">Guide</th>
+                    <th style="padding: 12px; text-align: left; border-bottom: 2px solid #e1e4e8;">Category</th>
+                    <th style="padding: 12px; text-align: center; border-bottom: 2px solid #e1e4e8;">Views</th>
+                    <th style="padding: 12px; text-align: center; border-bottom: 2px solid #e1e4e8;">Tickets Reduced</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for guide_name in chart_data.guides %}
+                <tr>
+                    <td style="padding: 10px; border-bottom: 1px solid #f0f0f0;">{{ guide_name }}</td>
+                    <td style="padding: 10px; border-bottom: 1px solid #f0f0f0;">
+                        {% for g in guides %}
+                            {% if g.title == guide_name %}
+                                {{ g.category }}
+                            {% endif %}
+                        {% endfor %}
+                    </td>
+                    <td style="padding: 10px; border-bottom: 1px solid #f0f0f0; text-align: center;">
+                        {% for i in range(chart_data.guides|length) %}
+                            {% if chart_data.guides[i] == guide_name %}
+                                {{ chart_data.views[i] }}
+                            {% endif %}
+                        {% endfor %}
+                    </td>
+                    <td style="padding: 10px; border-bottom: 1px solid #f0f0f0; text-align: center;">
+                        {% for i in range(chart_data.guides|length) %}
+                            {% if chart_data.guides[i] == guide_name %}
+                                {{ chart_data.tickets_reduced[i] }}
+                            {% endif %}
+                        {% endfor %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="card">
+    <h3>📊 Category Distribution</h3>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; margin-top: 15px;">
+        {% for category in categories %}
+        <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; text-align: center;">
+            <div style="font-size: 1.2em; font-weight: bold;">{{ category }}</div>
+            <div style="color: #666; font-size: 0.9em;">
+                {{ guides|selectattr('category', 'equalto', category)|list|length }} guides
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

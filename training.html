@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>🎓 Training Modules</h2>
+<p style="margin: 10px 0 20px 0;">Organized learning paths for PIM-Adjacent Systems</p>
+
+{% if modules %}
+    {% for category, guides in modules.items() %}
+    <div class="card">
+        <h3>{{ category }}</h3>
+        <p style="color: #666; margin: 5px 0 15px 0;">{{ guides|length }} guide(s) in this module</p>
+        {% for guide in guides %}
+        <div class="guide-item" onclick="window.location='/guide/{{ guide.id }}'">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+                <div>
+                    <h4>{{ guide.title }}</h4>
+                    <div>
+                        <span class="badge badge-{{ guide.difficulty|lower }}">{{ guide.difficulty }}</span>
+                        <span style="color: #666; font-size: 0.9em;">⏱️ {{ guide.time_to_complete }}</span>
+                    </div>
+                </div>
+                <div style="text-align: right;">
+                    <span style="color: #2ecc71;">✅ {{ guide.support_tickets_reduced }}% reduction</span>
+                    <div class="progress-bar" style="width: 150px;">
+                        <div class="progress-fill" style="width: {{ guide.support_tickets_reduced }}%;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endfor %}
+{% else %}
+    <div class="card">
+        <p style="text-align: center; padding: 40px 0; color: #666;">No training modules available yet.</p>
+    </div>
+{% endif %}
+{% endblock %}
